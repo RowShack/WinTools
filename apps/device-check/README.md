@@ -2,7 +2,7 @@
 
 Type in a device's IP address, say what kind of device it is, and get a **plain-English verdict on whether a PC can reach and use it**: which ports answer, what is blocked, what is simply switched off, and what to try next. It ships with a **Printer** profile (the print ports, the web page, SNMP status and toner, IPP, discovery) and profiles for domain controllers, mail servers, web servers, network gear, Windows hosts and VoIP phones. Profiles are plain JSON files, so you can make your own.
 
-[![Latest release](https://img.shields.io/github/v/release/RowShack/WinTools?filter=device-check-v*&display_name=tag&label=latest)](https://github.com/RowShack/WinTools/releases) &nbsp; **[Download from the release page](https://github.com/RowShack/WinTools/releases)**
+[![Latest release](https://img.shields.io/github/v/release/RowShack/WinTools?filter=device-check-v*&display_name=tag&label=latest)](https://github.com/RowShack/WinTools/releases/tag/device-check-v0.1.0) &nbsp; **[Download from the release page](https://github.com/RowShack/WinTools/releases/tag/device-check-v0.1.0)**
 
 ![device-check screenshot](docs/screenshot.png)
 *Verdict for a (demo) printer: what works, what does not matter, and what to fix. Demo data only.*
