@@ -1,0 +1,23 @@
+{
+  "name": "Mail server",
+  "description": "SMTP, IMAP, POP3 and webmail ports on a mail server, with the TLS certificate check.",
+  "ports": [
+    { "proto": "tcp", "port": 25,  "name": "SMTP", "purpose": "Server-to-server mail delivery (inbound mail from the internet)." },
+    { "proto": "tcp", "port": 587, "name": "SMTP submission (STARTTLS)", "purpose": "Where mail clients send outgoing mail." },
+    { "proto": "tcp", "port": 465, "name": "SMTPS", "purpose": "Encrypted SMTP submission (older style)." },
+    { "proto": "tcp", "port": 143, "name": "IMAP", "purpose": "Reading mail (plain or STARTTLS)." },
+    { "proto": "tcp", "port": 993, "name": "IMAPS", "purpose": "Reading mail over TLS." },
+    { "proto": "tcp", "port": 110, "name": "POP3", "purpose": "Downloading mail (plain or STARTTLS)." },
+    { "proto": "tcp", "port": 995, "name": "POP3S", "purpose": "Downloading mail over TLS." },
+    { "proto": "tcp", "port": 80,  "name": "HTTP", "purpose": "Webmail redirect / autodiscover." },
+    { "proto": "tcp", "port": 443, "name": "HTTPS", "purpose": "Webmail, ActiveSync and autodiscover." }
+  ],
+  "capabilities": [
+    { "name": "Receive mail (SMTP 25)", "anyOf": ["tcp/25"], "level": "warn", "missing": "Port 25 is not reachable from here. Many ISPs block outbound 25, so this may be expected from a client network." },
+    { "name": "Send mail from clients (587 or 465)", "anyOf": ["tcp/587", "tcp/465"], "level": "fail", "missing": "Neither 587 nor 465 answers, so mail clients cannot send through this server." },
+    { "name": "Read mail (IMAP)", "anyOf": ["tcp/993", "tcp/143"], "level": "warn", "missing": "IMAP is not reachable." },
+    { "name": "Read mail (POP3)", "anyOf": ["tcp/995", "tcp/110"], "level": "info", "missing": "POP3 is closed; fine if you only use IMAP." },
+    { "name": "Webmail / autodiscover", "anyOf": ["tcp/443"], "level": "info", "missing": "HTTPS is closed." }
+  ],
+  "inspectors": ["ping", "dns", "web", "tls"]
+}

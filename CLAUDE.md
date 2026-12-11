@@ -20,6 +20,6 @@ Repo RowShack/WinTools: a collection of small, portable Windows GUI tools for ne
 For each new app: first propose a short plan (screens, classes, libraries with licences, risks) and wait for OK. Then build an MVP, then the extras. Run the tests and a publish build before saying it is done. Build apps one at a time, in the agreed order:
 
 1. mtu-finder  2. port-probe  3. auth-mail-test  4. pktmon-gui  5. snmp-live-graph
-6. radius-tester  7. forti-flow (needs sample files from the user)  8. host-top  9. wifi-roam-log
+6. radius-tester  7. forti-flow (needs sample files from the user)  8. host-top  9. wifi-roam-log  10. device-check
 
 Specs for each app are in the user's `wintools-claude-code-prompts.md` (Downloads folder). Verify external tool flags (e.g. pktmon) against the real tool's help on this machine rather than from memory. Do not push or release without being asked.

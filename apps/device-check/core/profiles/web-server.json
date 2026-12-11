@@ -1,0 +1,18 @@
+{
+  "name": "Web server",
+  "description": "HTTP and HTTPS on the usual ports, with the page title, server header and certificate.",
+  "ports": [
+    { "proto": "tcp", "port": 80,   "name": "HTTP", "purpose": "Plain web traffic (often only redirects to HTTPS)." },
+    { "proto": "tcp", "port": 443,  "name": "HTTPS", "purpose": "Encrypted web traffic." },
+    { "proto": "tcp", "port": 8080, "name": "HTTP (alternate)", "purpose": "Common alternate web or proxy port." },
+    { "proto": "tcp", "port": 8443, "name": "HTTPS (alternate)", "purpose": "Common alternate secure web or management port." },
+    { "proto": "tcp", "port": 22,   "name": "SSH", "purpose": "Remote administration of Linux servers." },
+    { "proto": "tcp", "port": 3389, "name": "RDP", "purpose": "Remote Desktop to Windows servers." }
+  ],
+  "capabilities": [
+    { "name": "Website reachable (HTTP or HTTPS)", "anyOf": ["tcp/443", "tcp/80", "tcp/8443", "tcp/8080"], "level": "fail", "missing": "No web port answers. Check the server, the service and any firewall or load balancer in front." },
+    { "name": "Secure website (HTTPS)", "anyOf": ["tcp/443", "tcp/8443"], "level": "warn", "missing": "HTTPS is not available." },
+    { "name": "Remote administration (SSH or RDP)", "anyOf": ["tcp/22", "tcp/3389"], "level": "info", "missing": "Neither SSH nor RDP answers; fine if it is managed another way." }
+  ],
+  "inspectors": ["ping", "dns", "web", "tls"]
+}

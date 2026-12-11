@@ -1,0 +1,18 @@
+{
+  "name": "Switch / firewall / access point",
+  "description": "Management access to network gear: SSH, web UI and SNMP, plus the certificate and SNMP system info.",
+  "ports": [
+    { "proto": "tcp", "port": 22,  "name": "SSH", "purpose": "Secure command-line management." },
+    { "proto": "tcp", "port": 23,  "name": "Telnet", "purpose": "Old command-line management.", "risk": "Telnet is open. It sends passwords in clear text and should normally be disabled." },
+    { "proto": "tcp", "port": 80,  "name": "HTTP", "purpose": "Web management (unencrypted)." },
+    { "proto": "tcp", "port": 443, "name": "HTTPS", "purpose": "Web management (encrypted)." },
+    { "proto": "tcp", "port": 8443, "name": "HTTPS (alternate)", "purpose": "Alternate web management port used by many controllers and firewalls." },
+    { "proto": "udp", "port": 161, "name": "SNMP", "purpose": "Monitoring: interface counters, status and system info." }
+  ],
+  "capabilities": [
+    { "name": "Command-line management (SSH)", "anyOf": ["tcp/22"], "level": "warn", "missing": "SSH is not reachable. Check the device's management ACL and that SSH is enabled." },
+    { "name": "Web management", "anyOf": ["tcp/443", "tcp/8443", "tcp/80"], "level": "warn", "missing": "No web management port answers." },
+    { "name": "Monitoring (SNMP)", "anyOf": ["udp/161"], "level": "info", "missing": "SNMP did not answer. See the SNMP check: the community, the device's SNMP ACL or UDP 161 may be blocking it." }
+  ],
+  "inspectors": ["ping", "dns", "web", "tls", "snmp"]
+}

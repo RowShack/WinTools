@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>DeviceCheck.Core</RootNamespace>
+    <AssemblyName>DeviceCheck.Core</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Lextm.SharpSnmpLib" Version="12.5.7" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="profiles\*.json" LogicalName="profiles.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,19 @@
+{
+  "name": "VoIP phone / PBX",
+  "description": "SIP signalling and the web/provisioning ports of an IP phone or PBX. (The voice itself uses random RTP UDP ports and cannot be probed.)",
+  "ports": [
+    { "proto": "udp", "port": 5060, "name": "SIP (UDP)", "purpose": "Call signalling." },
+    { "proto": "tcp", "port": 5060, "name": "SIP (TCP)", "purpose": "Call signalling over TCP." },
+    { "proto": "tcp", "port": 5061, "name": "SIP over TLS", "purpose": "Encrypted call signalling." },
+    { "proto": "tcp", "port": 80,   "name": "HTTP", "purpose": "Phone web page and provisioning." },
+    { "proto": "tcp", "port": 443,  "name": "HTTPS", "purpose": "Phone web page and provisioning (encrypted)." },
+    { "proto": "udp", "port": 69,   "name": "TFTP", "purpose": "Old-style phone provisioning." },
+    { "proto": "udp", "port": 123,  "name": "NTP", "purpose": "Phone clock." },
+    { "proto": "udp", "port": 161,  "name": "SNMP", "purpose": "Monitoring." }
+  ],
+  "capabilities": [
+    { "name": "Call signalling (SIP)", "anyOf": ["udp/5060", "tcp/5060", "tcp/5061"], "level": "warn", "missing": "No SIP port answered. UDP SIP often gives no reply to a probe, so a missing answer is not proof of a block; try placing a test call." },
+    { "name": "Web page / provisioning", "anyOf": ["tcp/443", "tcp/80"], "level": "info", "missing": "The phone's web page is not reachable." }
+  ],
+  "inspectors": ["ping", "dns", "web", "tls"]
+}

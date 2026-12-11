@@ -1,0 +1,33 @@
+{
+  "name": "Domain controller",
+  "description": "The ports a domain-joined PC needs to reach an Active Directory domain controller: DNS, Kerberos, LDAP, SMB (SYSVOL/NETLOGON) and RPC.",
+  "ports": [
+    { "proto": "tcp", "port": 53,   "name": "DNS (TCP)", "purpose": "Name resolution for large answers and zone transfers." },
+    { "proto": "udp", "port": 53,   "name": "DNS (UDP)", "purpose": "Name resolution. Clients find the domain through DNS first." },
+    { "proto": "tcp", "port": 88,   "name": "Kerberos (TCP)", "purpose": "Logon and ticket requests." },
+    { "proto": "udp", "port": 88,   "name": "Kerberos (UDP)", "purpose": "Logon and ticket requests." },
+    { "proto": "tcp", "port": 135,  "name": "RPC endpoint mapper", "purpose": "Starts most Windows remote calls (group policy, AD tools)." },
+    { "proto": "tcp", "port": 389,  "name": "LDAP", "purpose": "Directory queries and binds." },
+    { "proto": "udp", "port": 389,  "name": "LDAP (UDP / CLDAP)", "purpose": "Domain controller locator pings." },
+    { "proto": "tcp", "port": 445,  "name": "SMB", "purpose": "SYSVOL and NETLOGON shares: group policy and logon scripts." },
+    { "proto": "tcp", "port": 464,  "name": "Kerberos password change", "purpose": "Changing a password." },
+    { "proto": "tcp", "port": 636,  "name": "LDAPS", "purpose": "Encrypted LDAP." },
+    { "proto": "tcp", "port": 3268, "name": "Global Catalog", "purpose": "Forest-wide directory searches." },
+    { "proto": "tcp", "port": 3269, "name": "Global Catalog (SSL)", "purpose": "Encrypted Global Catalog." },
+    { "proto": "tcp", "port": 5985, "name": "WinRM (HTTP)", "purpose": "PowerShell remoting and remote management." },
+    { "proto": "tcp", "port": 9389, "name": "AD Web Services", "purpose": "Used by the Active Directory PowerShell module and ADAC." },
+    { "proto": "udp", "port": 123,  "name": "NTP", "purpose": "Time sync. Kerberos fails if clocks drift more than 5 minutes." }
+  ],
+  "capabilities": [
+    { "name": "Name resolution (DNS)", "anyOf": ["udp/53", "tcp/53"], "level": "fail", "missing": "DNS does not answer. Domain-joined PCs cannot find the domain without it." },
+    { "name": "Kerberos logon", "anyOf": ["tcp/88", "udp/88"], "level": "fail", "missing": "Kerberos (88) is not reachable. Logons will fall back to NTLM or fail." },
+    { "name": "LDAP directory", "anyOf": ["tcp/389"], "level": "fail", "missing": "LDAP 389 is not reachable, so domain lookups and group policy fail." },
+    { "name": "File shares (SYSVOL / NETLOGON)", "anyOf": ["tcp/445"], "level": "fail", "missing": "SMB 445 is not reachable. Group policy and logon scripts will not apply." },
+    { "name": "RPC endpoint mapper", "anyOf": ["tcp/135"], "level": "fail", "missing": "RPC 135 is not reachable. Many remote management calls will fail (dynamic RPC ports 49152-65535 are also needed)." },
+    { "name": "Encrypted LDAP (LDAPS)", "anyOf": ["tcp/636"], "level": "info", "missing": "LDAPS is closed. Only needed by apps that insist on secure LDAP." },
+    { "name": "Global Catalog", "anyOf": ["tcp/3268", "tcp/3269"], "level": "warn", "missing": "The Global Catalog is not reachable; forest-wide searches and Exchange/Outlook lookups may fail." },
+    { "name": "Time sync (NTP)", "anyOf": ["udp/123"], "level": "info", "missing": "No NTP reply. Check the clock offset; Kerberos needs the time to be within 5 minutes." },
+    { "name": "Remote management (WinRM)", "anyOf": ["tcp/5985"], "level": "info", "missing": "WinRM is closed. Only needed for PowerShell remoting." }
+  ],
+  "inspectors": ["ping", "dns", "tls"]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Windows PC / server",
+  "description": "What you need to manage a Windows machine remotely: file sharing, RDP, RPC and WinRM.",
+  "ports": [
+    { "proto": "tcp", "port": 135,  "name": "RPC endpoint mapper", "purpose": "Starts most Windows remote management calls." },
+    { "proto": "tcp", "port": 139,  "name": "NetBIOS session", "purpose": "Old file sharing; normally not needed." },
+    { "proto": "tcp", "port": 445,  "name": "SMB", "purpose": "File and printer sharing, admin shares, PsExec." },
+    { "proto": "tcp", "port": 3389, "name": "RDP", "purpose": "Remote Desktop." },
+    { "proto": "tcp", "port": 5985, "name": "WinRM (HTTP)", "purpose": "PowerShell remoting." },
+    { "proto": "tcp", "port": 5986, "name": "WinRM (HTTPS)", "purpose": "Encrypted PowerShell remoting." },
+    { "proto": "tcp", "port": 22,   "name": "SSH", "purpose": "OpenSSH server, if installed." }
+  ],
+  "capabilities": [
+    { "name": "File sharing / admin shares (SMB)", "anyOf": ["tcp/445"], "level": "warn", "missing": "SMB is not reachable. The Windows Firewall may be blocking File and Printer Sharing." },
+    { "name": "Remote Desktop", "anyOf": ["tcp/3389"], "level": "warn", "missing": "RDP is not reachable. Remote Desktop may be off, or the firewall blocks it." },
+    { "name": "RPC / remote management", "anyOf": ["tcp/135"], "level": "info", "missing": "RPC 135 is closed. Tools such as MMC and WMI to this machine will fail." },
+    { "name": "PowerShell remoting (WinRM)", "anyOf": ["tcp/5985", "tcp/5986"], "level": "info", "missing": "WinRM is not enabled. Run Enable-PSRemoting on the target if you need it." }
+  ],
+  "inspectors": ["ping", "dns", "tls"]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Printer",
+  "description": "Everything a PC needs to print to, manage and discover a network printer or MFP: the print ports, the web page, SNMP status and the discovery protocols.",
+  "ports": [
+    { "proto": "tcp", "port": 9100, "name": "RAW / JetDirect", "purpose": "The usual way Windows sends print jobs (the 'Standard TCP/IP port'). Needed for most printing." },
+    { "proto": "tcp", "port": 631,  "name": "IPP", "purpose": "Internet Printing Protocol: driverless printing (AirPrint, Mopria, Windows IPP) and status." },
+    { "proto": "tcp", "port": 515,  "name": "LPD / LPR", "purpose": "Old Unix-style print protocol. Only needed if the queue was set up as LPR." },
+    { "proto": "tcp", "port": 443,  "name": "HTTPS web page / IPPS", "purpose": "The printer's secure admin web page and, on many models, encrypted IPP." },
+    { "proto": "tcp", "port": 80,   "name": "HTTP web page", "purpose": "The printer's admin web page; also used by some status and WSD functions." },
+    { "proto": "tcp", "port": 9220, "name": "HP scan / device services", "purpose": "Used by HP scanning and some HP device tools. Only matters for scan-to-PC features." },
+    { "proto": "tcp", "port": 21,   "name": "FTP", "purpose": "Some printers accept print jobs by FTP.", "risk": "FTP is open on the printer. It is unencrypted and rarely needed; consider turning it off." },
+    { "proto": "tcp", "port": 23,   "name": "Telnet", "purpose": "Old command-line management.", "risk": "Telnet is open on the printer. It is unencrypted and should normally be disabled." },
+    { "proto": "tcp", "port": 22,   "name": "SSH", "purpose": "Secure command-line management (only some models)." },
+    { "proto": "udp", "port": 161,  "name": "SNMP", "purpose": "Lets Windows and monitoring tools read printer status, toner and the model name." },
+    { "proto": "udp", "port": 5353, "name": "mDNS / Bonjour", "purpose": "How Macs, phones and AirPrint find the printer by name." },
+    { "proto": "udp", "port": 3702, "name": "WS-Discovery", "purpose": "How Windows 'Add a printer' finds the printer automatically (WSD)." }
+  ],
+  "capabilities": [
+    { "name": "Can receive print jobs (any path)", "anyOf": ["tcp/9100", "tcp/631", "tcp/515"], "level": "fail",
+      "missing": "None of the print ports (9100, 631, 515) answered, so nothing can print to this device from here. Check the printer is on and on this IP, that the print service is enabled in its network settings, and that no firewall or VLAN ACL blocks TCP 9100/631/515." },
+    { "name": "Standard TCP/IP port printing (RAW 9100)", "anyOf": ["tcp/9100"], "level": "warn",
+      "missing": "TCP 9100 is not open. A Windows 'Standard TCP/IP port' (the default for most drivers) will not work; use IPP or LPR instead, or enable RAW/JetDirect printing on the printer." },
+    { "name": "Driverless printing (IPP)", "anyOf": ["tcp/631", "tcp/443"], "level": "info",
+      "missing": "IPP is not reachable on 631 or 443. Windows IPP printers, AirPrint and Mopria will not work. Fine if you use 9100 with a driver." },
+    { "name": "LPR printing", "anyOf": ["tcp/515"], "level": "info",
+      "missing": "LPD (515) is closed. Only matters if a queue uses the LPR protocol." },
+    { "name": "Web management page", "anyOf": ["tcp/443", "tcp/80"], "level": "warn",
+      "missing": "Neither 80 nor 443 answers, so the printer's admin page cannot be opened from here." },
+    { "name": "Status and toner reading (SNMP)", "anyOf": ["udp/161"], "level": "info",
+      "missing": "SNMP did not answer. See the SNMP check below: a wrong community or blocked UDP 161 makes Windows show the printer as offline when SNMP status is enabled on its port." },
+    { "name": "Automatic discovery (mDNS / WSD)", "anyOf": ["udp/5353", "udp/3702"], "level": "info",
+      "missing": "No discovery reply. Printers are often still reachable by IP; discovery is only needed for 'Add a printer' search and AirPrint. UDP multicast does not cross VLANs without a relay." }
+  ],
+  "inspectors": ["ping", "dns", "web", "tls", "snmp", "ipp"]
+}

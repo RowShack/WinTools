@@ -1,53 +1,111 @@
-<Solution>
-  <Folder Name="/apps/auth-mail-test/">
-    <Project Path="apps/auth-mail-test/gui/AuthMailTest.csproj" />
-    <Project Path="apps/auth-mail-test/core/AuthMailTest.Core.csproj" />
-    <Project Path="apps/auth-mail-test/tests/AuthMailTest.Tests.csproj" />
-  </Folder>
-  <Folder Name="/apps/dhcp-finder/">
-    <Project Path="apps/dhcp-finder/DhcpFinder.csproj" />
-  </Folder>
-  <Folder Name="/apps/forti-flow/">
-    <Project Path="apps/forti-flow/gui/FortiFlow.csproj" />
-    <Project Path="apps/forti-flow/core/FortiFlow.Core.csproj" />
-    <Project Path="apps/forti-flow/tests/FortiFlow.Tests.csproj" />
-  </Folder>
-  <Folder Name="/apps/host-top/">
-    <Project Path="apps/host-top/gui/HostTop.csproj" />
-    <Project Path="apps/host-top/core/HostTop.Core.csproj" />
-    <Project Path="apps/host-top/tests/HostTop.Tests.csproj" />
-  </Folder>
-  <Folder Name="/apps/mtu-finder/">
-    <Project Path="apps/mtu-finder/gui/MtuFinder.csproj" />
-    <Project Path="apps/mtu-finder/core/MtuFinder.Core.csproj" />
-    <Project Path="apps/mtu-finder/tests/MtuFinder.Tests.csproj" />
-  </Folder>
-  <Folder Name="/apps/pktmon-gui/">
-    <Project Path="apps/pktmon-gui/gui/PktmonGui.csproj" />
-    <Project Path="apps/pktmon-gui/core/PktmonGui.Core.csproj" />
-    <Project Path="apps/pktmon-gui/tests/PktmonGui.Tests.csproj" />
-  </Folder>
-  <Folder Name="/apps/port-probe/">
-    <Project Path="apps/port-probe/gui/PortProbe.csproj" />
-    <Project Path="apps/port-probe/core/PortProbe.Core.csproj" />
-    <Project Path="apps/port-probe/tests/PortProbe.Tests.csproj" />
-  </Folder>
-  <Folder Name="/apps/radius-tester/">
-    <Project Path="apps/radius-tester/gui/RadiusTester.csproj" />
-    <Project Path="apps/radius-tester/core/RadiusTester.Core.csproj" />
-    <Project Path="apps/radius-tester/tests/RadiusTester.Tests.csproj" />
-  </Folder>
-  <Folder Name="/apps/snmp-live-graph/">
-    <Project Path="apps/snmp-live-graph/gui/SnmpLiveGraph.csproj" />
-    <Project Path="apps/snmp-live-graph/core/SnmpLiveGraph.Core.csproj" />
-    <Project Path="apps/snmp-live-graph/tests/SnmpLiveGraph.Tests.csproj" />
-  </Folder>
-  <Folder Name="/apps/wifi-roam-log/">
-    <Project Path="apps/wifi-roam-log/gui/WifiRoamLog.csproj" />
-    <Project Path="apps/wifi-roam-log/core/WifiRoamLog.Core.csproj" />
-    <Project Path="apps/wifi-roam-log/tests/WifiRoamLog.Tests.csproj" />
-  </Folder>
-  <Folder Name="/apps/win-route-edit/">
-    <Project Path="apps/win-route-edit/WinRouteEdit.csproj" />
-  </Folder>
-</Solution>
+<Solution>
+
+  <Folder Name="/apps/auth-mail-test/">
+
+    <Project Path="apps/auth-mail-test/gui/AuthMailTest.csproj" />
+
+    <Project Path="apps/auth-mail-test/core/AuthMailTest.Core.csproj" />
+
+    <Project Path="apps/auth-mail-test/tests/AuthMailTest.Tests.csproj" />
+
+  </Folder>
+
+  <Folder Name="/apps/device-check/">
+    <Project Path="apps/device-check/gui/DeviceCheck.csproj" />
+    <Project Path="apps/device-check/core/DeviceCheck.Core.csproj" />
+    <Project Path="apps/device-check/tests/DeviceCheck.Tests.csproj" />
+  </Folder>
+  <Folder Name="/apps/dhcp-finder/">
+
+    <Project Path="apps/dhcp-finder/DhcpFinder.csproj" />
+
+  </Folder>
+
+  <Folder Name="/apps/forti-flow/">
+
+    <Project Path="apps/forti-flow/gui/FortiFlow.csproj" />
+
+    <Project Path="apps/forti-flow/core/FortiFlow.Core.csproj" />
+
+    <Project Path="apps/forti-flow/tests/FortiFlow.Tests.csproj" />
+
+  </Folder>
+
+  <Folder Name="/apps/host-top/">
+
+    <Project Path="apps/host-top/gui/HostTop.csproj" />
+
+    <Project Path="apps/host-top/core/HostTop.Core.csproj" />
+
+    <Project Path="apps/host-top/tests/HostTop.Tests.csproj" />
+
+  </Folder>
+
+  <Folder Name="/apps/mtu-finder/">
+
+    <Project Path="apps/mtu-finder/gui/MtuFinder.csproj" />
+
+    <Project Path="apps/mtu-finder/core/MtuFinder.Core.csproj" />
+
+    <Project Path="apps/mtu-finder/tests/MtuFinder.Tests.csproj" />
+
+  </Folder>
+
+  <Folder Name="/apps/pktmon-gui/">
+
+    <Project Path="apps/pktmon-gui/gui/PktmonGui.csproj" />
+
+    <Project Path="apps/pktmon-gui/core/PktmonGui.Core.csproj" />
+
+    <Project Path="apps/pktmon-gui/tests/PktmonGui.Tests.csproj" />
+
+  </Folder>
+
+  <Folder Name="/apps/port-probe/">
+
+    <Project Path="apps/port-probe/gui/PortProbe.csproj" />
+
+    <Project Path="apps/port-probe/core/PortProbe.Core.csproj" />
+
+    <Project Path="apps/port-probe/tests/PortProbe.Tests.csproj" />
+
+  </Folder>
+
+  <Folder Name="/apps/radius-tester/">
+
+    <Project Path="apps/radius-tester/gui/RadiusTester.csproj" />
+
+    <Project Path="apps/radius-tester/core/RadiusTester.Core.csproj" />
+
+    <Project Path="apps/radius-tester/tests/RadiusTester.Tests.csproj" />
+
+  </Folder>
+
+  <Folder Name="/apps/snmp-live-graph/">
+
+    <Project Path="apps/snmp-live-graph/gui/SnmpLiveGraph.csproj" />
+
+    <Project Path="apps/snmp-live-graph/core/SnmpLiveGraph.Core.csproj" />
+
+    <Project Path="apps/snmp-live-graph/tests/SnmpLiveGraph.Tests.csproj" />
+
+  </Folder>
+
+  <Folder Name="/apps/wifi-roam-log/">
+
+    <Project Path="apps/wifi-roam-log/gui/WifiRoamLog.csproj" />
+
+    <Project Path="apps/wifi-roam-log/core/WifiRoamLog.Core.csproj" />
+
+    <Project Path="apps/wifi-roam-log/tests/WifiRoamLog.Tests.csproj" />
+
+  </Folder>
+
+  <Folder Name="/apps/win-route-edit/">
+
+    <Project Path="apps/win-route-edit/WinRouteEdit.csproj" />
+
+  </Folder>
+
+</Solution>
+
