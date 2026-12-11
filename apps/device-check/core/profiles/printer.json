@@ -11,6 +11,7 @@
     { "proto": "tcp", "port": 21,   "name": "FTP", "purpose": "Some printers accept print jobs by FTP.", "risk": "FTP is open on the printer. It is unencrypted and rarely needed; consider turning it off." },
     { "proto": "tcp", "port": 23,   "name": "Telnet", "purpose": "Old command-line management.", "risk": "Telnet is open on the printer. It is unencrypted and should normally be disabled." },
     { "proto": "tcp", "port": 22,   "name": "SSH", "purpose": "Secure command-line management (only some models)." },
+    { "proto": "tcp", "port": 445,  "name": "SMB (file share)", "purpose": "Only some MFPs host a file share (stored jobs or scans). Normal printing does not use it, and scan-to-folder is the printer connecting OUT to your PC, which this check cannot test." },
     { "proto": "udp", "port": 161,  "name": "SNMP", "purpose": "Lets Windows and monitoring tools read printer status, toner and the model name." },
     { "proto": "udp", "port": 5353, "name": "mDNS / Bonjour", "purpose": "How Macs, phones and AirPrint find the printer by name." },
     { "proto": "udp", "port": 3702, "name": "WS-Discovery", "purpose": "How Windows 'Add a printer' finds the printer automatically (WSD)." }
@@ -28,6 +29,8 @@
       "missing": "Neither 80 nor 443 answers, so the printer's admin page cannot be opened from here." },
     { "name": "Status and toner reading (SNMP)", "anyOf": ["udp/161"], "level": "info",
       "missing": "SNMP did not answer. See the SNMP check below: a wrong community or blocked UDP 161 makes Windows show the printer as offline when SNMP status is enabled on its port." },
+    { "name": "File share on the printer (SMB)", "anyOf": ["tcp/445"], "level": "info",
+      "missing": "SMB 445 is closed. Normal: most printers do not host a share. Only matters if you use a share on the printer itself." },
     { "name": "Automatic discovery (mDNS / WSD)", "anyOf": ["udp/5353", "udp/3702"], "level": "info",
       "missing": "No discovery reply. Printers are often still reachable by IP; discovery is only needed for 'Add a printer' search and AirPrint. UDP multicast does not cross VLANs without a relay." }
   ],

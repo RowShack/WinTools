@@ -13,7 +13,8 @@ public class ProfileTests
     public void BuiltInProfilesLoadAndAreValid()
     {
         var all = ProfileStore.LoadBuiltIn();
-        Assert.True(all.Count >= 7);
+        Assert.True(all.Count >= 8);
+        Assert.Contains(all, x => x.Name == "Print server (Windows)");
         foreach (var p in all)
             Assert.True(ProfileStore.Validate(p).Count == 0, $"{p.Name}: {string.Join("; ", ProfileStore.Validate(p))}");
     }
@@ -24,7 +25,7 @@ public class ProfileTests
         var all = ProfileStore.LoadBuiltIn();
         Assert.Equal("Printer", all[0].Name);
         var keys = all[0].Ports.Select(p => p.Key).ToHashSet();
-        foreach (var k in new[] { "tcp/9100", "tcp/631", "tcp/515", "tcp/80", "tcp/443", "udp/161", "udp/5353", "udp/3702" })
+        foreach (var k in new[] { "tcp/9100", "tcp/631", "tcp/515", "tcp/80", "tcp/443", "tcp/445", "udp/161", "udp/5353", "udp/3702" })
             Assert.Contains(k, keys);
     }
 

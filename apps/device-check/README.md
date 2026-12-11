@@ -2,7 +2,7 @@
 
 Type in a device's IP address, say what kind of device it is, and get a **plain-English verdict on whether a PC can reach and use it**: which ports answer, what is blocked, what is simply switched off, and what to try next. It ships with a **Printer** profile (the print ports, the web page, SNMP status and toner, IPP, discovery) and profiles for domain controllers, mail servers, web servers, network gear, Windows hosts and VoIP phones. Profiles are plain JSON files, so you can make your own.
 
-[![Latest release](https://img.shields.io/github/v/release/RowShack/WinTools?filter=device-check-v*&display_name=tag&label=latest)](https://github.com/RowShack/WinTools/releases/tag/device-check-v0.1.0) &nbsp; **[Download from the release page](https://github.com/RowShack/WinTools/releases/tag/device-check-v0.1.0)**
+[![Latest release](https://img.shields.io/github/v/release/RowShack/WinTools?filter=device-check-v*&display_name=tag&label=latest)](https://github.com/RowShack/WinTools/releases/tag/device-check-v0.1.1) &nbsp; **[Download from the release page](https://github.com/RowShack/WinTools/releases/tag/device-check-v0.1.1)**
 
 ![device-check screenshot](docs/screenshot.png)
 *Verdict for a (demo) printer: what works, what does not matter, and what to fix. Demo data only.*
@@ -20,6 +20,7 @@ Type in a device's IP address, say what kind of device it is, and get a **plain-
 | TCP **80 / 443** web page | The admin page. The page title and server header are read, and the certificate checked. |
 | UDP **161** SNMP | Status, toner and model name. A wrong community makes Windows show a working printer as **offline**; the app explains this when SNMP does not answer. |
 | UDP **5353** mDNS, **3702** WS-Discovery | How "Add a printer" and AirPrint find the device. |
+| TCP **445** SMB | Optional, info only. Some MFPs host a file share; most do not, and scan-to-folder is the printer connecting out to your PC (not testable from here). |
 | TCP 21 FTP, 23 Telnet | Raise a warning if open (unencrypted management). |
 
 Beyond open/closed it also:
@@ -33,7 +34,7 @@ The **verdict** groups this into capabilities ("Can receive print jobs", "Standa
 
 ## Other profiles
 
-Pick one from the *It is a* list: **Domain controller** (DNS, Kerberos, LDAP/LDAPS, SMB, RPC, Global Catalog, NTP), **Mail server** (SMTP 25/587/465, IMAP, POP3, webmail + certificate), **Web server**, **Switch / firewall / access point** (SSH, web UI, SNMP), **Windows PC / server** (SMB, RDP, RPC, WinRM) and **VoIP phone / PBX** (SIP, web, provisioning). The *About this profile* tab lists every port, what it is for, and what the verdict looks at.
+Pick one from the *It is a* list: **Domain controller** (DNS, Kerberos, LDAP/LDAPS, SMB, RPC, Global Catalog, NTP), **Mail server** (SMTP 25/587/465, IMAP, POP3, webmail + certificate), **Web server**, **Switch / firewall / access point** (SSH, web UI, SNMP), **Windows PC / server** (SMB, RDP, RPC, WinRM), **Print server (Windows)** (SMB for `\\server\Queue`, RPC for adding printers and drivers, RDP/WinRM, Internet Printing) and **VoIP phone / PBX** (SIP, web, provisioning). The *About this profile* tab lists every port, what it is for, and what the verdict looks at.
 
 ## Your own profiles
 

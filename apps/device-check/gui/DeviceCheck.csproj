@@ -9,7 +9,7 @@
     <AssemblyName>DeviceCheck</AssemblyName>
     <RootNamespace>DeviceCheck</RootNamespace>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <!-- Runs as a normal user: connecting to ports, ping and SNMP need no administrator rights. -->
   </PropertyGroup>
 

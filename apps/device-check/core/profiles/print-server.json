@@ -1,0 +1,24 @@
+{
+  "name": "Print server (Windows)",
+  "description": "A Windows server that shares printer queues (\\\\server\\Queue): file and printer sharing, RPC for driver download and management, and Remote Desktop.",
+  "ports": [
+    { "proto": "tcp", "port": 445,  "name": "SMB", "purpose": "Connecting to shared queues (\\\\server\\Queue), downloading drivers, sending jobs." },
+    { "proto": "tcp", "port": 135,  "name": "RPC endpoint mapper", "purpose": "Starts the spooler RPC calls used to add and manage printers (dynamic RPC ports 49152-65535 are also needed)." },
+    { "proto": "tcp", "port": 139,  "name": "NetBIOS session", "purpose": "Old fallback for file and printer sharing; normally not needed." },
+    { "proto": "tcp", "port": 3389, "name": "RDP", "purpose": "Remote Desktop, to administer the server." },
+    { "proto": "tcp", "port": 5985, "name": "WinRM (HTTP)", "purpose": "PowerShell remoting, for managing printers with scripts." },
+    { "proto": "tcp", "port": 80,   "name": "HTTP (IPP / web printing)", "purpose": "Only if Internet Printing is enabled on the server." },
+    { "proto": "tcp", "port": 443,  "name": "HTTPS (IPP / web printing)", "purpose": "Encrypted Internet Printing, if enabled." }
+  ],
+  "capabilities": [
+    { "name": "Connect to shared printers (SMB)", "anyOf": ["tcp/445"], "level": "fail",
+      "missing": "SMB 445 is not reachable, so \\\\server\\Queue connections will fail. Check that File and Printer Sharing is allowed in the server's Windows Firewall and that no firewall or ACL between you and the server blocks 445." },
+    { "name": "Add printers and download drivers (RPC)", "anyOf": ["tcp/135"], "level": "warn",
+      "missing": "RPC 135 is not reachable. Connecting to a queue may work but adding printers and driver download can fail (dynamic RPC ports must also be open)." },
+    { "name": "Remote administration (RDP or WinRM)", "anyOf": ["tcp/3389", "tcp/5985"], "level": "info",
+      "missing": "Neither RDP nor WinRM answers; fine if you manage the server another way." },
+    { "name": "Internet Printing (HTTP/HTTPS)", "anyOf": ["tcp/443", "tcp/80"], "level": "info",
+      "missing": "Internet Printing is not enabled. Only needed if clients print by URL." }
+  ],
+  "inspectors": ["ping", "dns", "tls"]
+}
